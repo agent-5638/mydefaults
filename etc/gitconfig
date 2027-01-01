@@ -1,102 +1,82 @@
 [user]
-        email = alexander-n8hgeg5e@alex-cloud.de
-        name = alexander-n8hgeg5e
+	email = alexander-n8hgeg5e@alex-cloud.de
+	name = alexander-n8hgeg5e
+
 [mailmap]
-		file = /etc/git-mailmap
+	file = /etc/git-mailmap
 
 [core]
-        compression = 0
-        looseCompression = 0
-        quotepath = off
-        hookspath = ${EPREFIX}/etc/git_hooks
-        deltaBaseCacheLimit = 1g
-        conflictStyle = diff3
-        pager = cat
-        excludesFile = "~/.gitignore_global"
-        preferSymlinkRefs = true
+	quotepath = off
+	# Enable only on hosts with the shared hooks installed.
+	# hooksPath = /etc/git_hooks
+	pager = cat
+	excludesFile = "~/.gitignore_global"
 
 [gui]
-        fontui = -family \"DejaVu Sans\" -size 8 -weight normal -slant roman -underline 0 -overstrike 0
-        fontdiff = -family \"DejaVu Sans Mono\" -size 8 -weight normal -slant roman -underline 0 -overstrike 0
+	fontui = -family \"DejaVu Sans\" -size 8 -weight normal -slant roman -underline 0 -overstrike 0
+	fontdiff = -family \"DejaVu Sans Mono\" -size 8 -weight normal -slant roman -underline 0 -overstrike 0
 
 [http]
-        cookiefile = "~/.gitcookies"
+	cookiefile = "~/.gitcookies"
+
 [push]
-        default = nothing
-        recurseSubmodules = on-demand
+	default = nothing
+	recurseSubmodules = on-demand
 
 [status]
-    submodulesummary = true
-    showUntrackedFiles = normal
+	submodulesummary = true
 
 [diff]
-    colorMoved = dimmed_zebra
-    algorithm = histogram
-    indentHeuristic = true
-    submodule = diff
-    ignoreSubmodules = none
-    renameLimit = 1000000
+	colorMoved = dimmed_zebra
+	algorithm = histogram
+	submodule = diff
+	ignoreSubmodules = none
 
 [commit]
-        status = true
-        verbose = true
+	verbose = true
 
 [receive]
-        denyCurrentBranch = updateInstead
+	denyCurrentBranch = updateInstead
+
 [advice]
-        statushints = false
-        pushUpdateRejected = false
+	statushints = false
+	pushUpdateRejected = false
 
 [merge]
-        stat = true
-    renamelimit = 1000000
-[grep]
-        threads = 16
-[pack]
-        threads = 16
-        deltaCacheSize = 0
-        deltaCacheLimit = 65535
-        compression = 0
-        # writeBitmapHashCache = true
-        # packSizeLimit = unlimited
-        writeBitmapHashCache = true
-        depth = 500
-        window = 100
+	conflictStyle = diff3
 
 [branch]
-        autoSetupMerge = always
+	autoSetupMerge = always
+
 [format]
-    pretty = "format:%C(red)%h %C(green)%ad%Creset %C(auto)%d%Creset %n%B%n"
+	pretty = "format:%C(red)%h %C(green)%ad%Creset %C(auto)%d%Creset %n%B%n"
 
 [interactive]
-        singleKey = true
-[color]
-    interactive = true
-    pager = true
+	singleKey = true
 
 [color "branch"]
-        remote = cyan
-        current = red
+	remote = cyan
+	current = red
 
 [color "status"]
-        remoteBranch = cyan
+	remoteBranch = cyan
 
 [gc]
-    reflogExpire = never
-    reflogExpireUnreachable = never
-    auto = 500
-    packRefs = false
-    rerereResolved = 1000d
-    rerereUnresolved = 250d
-    aggressiveDepth = 1000
-    aggressiveWindow = 500
+	reflogExpire = never
+	reflogExpireUnreachable = never
+	packRefs = false
+	rerereResolved = 1000
+	rerereUnresolved = 250
 
 [rerere]
-    autoUpdate = true
-    enabled = true
+	autoUpdate = true
+	enabled = true
 
 [transfer]
-    fsckobjects = true
-    #unpacklimit = 100
+	fsckobjects = true
+
+# Keep machine-specific settings such as safe.directory outside this repo.
+[include]
+	path = gitconfig.local
 
 # vim: set filetype=config :
